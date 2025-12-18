@@ -1,0 +1,379 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Special+Elite&display=swap');
+@import "tailwindcss";
+
+@theme {
+  /* Thomas More Color Palette */
+  --color-tm-primary: #00293d;
+  --color-tm-primary-light: #003d5c;
+  --color-tm-secondary: #fa6533;
+  --color-tm-secondary-dark: #f04819;
+  --color-tm-accent: #64c9c9;
+  --color-tm-accent-dark: #006680;
+  --color-tm-neutral-dark: #001c29;
+  --color-tm-neutral-light: #f5f7f9;
+  --color-cream: #fef9f3;
+  --color-parchment: #f5e6d3;
+  --color-snow-white: #fffafa;
+
+  /* Legacy color aliases for compatibility */
+  --color-pine-green: #00293d;
+  --color-pine-green-light: #003d5c;
+  --color-gold: #fa6533;
+  --color-gold-light: #f04819;
+  --color-warm-brown: #006680;
+
+  /* Custom fonts - BR Candor is TM's font, fallback to similar */
+  --font-family-christmas: 'Georgia', 'Times New Roman', serif;
+
+  /* Custom shadows for depth */
+  --shadow-card: 0 25px 50px -12px rgba(0, 41, 61, 0.35);
+  --shadow-card-hover: 0 35px 60px -15px rgba(0, 41, 61, 0.45);
+}
+
+/* Base styles for the Christmas card experience */
+body {
+  @apply min-h-screen;
+  background: linear-gradient(135deg, var(--color-tm-primary) 0%, var(--color-tm-primary-light) 50%, var(--color-tm-accent-dark) 100%);
+  @apply text-cream;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+/* Warm animated background gradient overlay */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background:
+    radial-gradient(ellipse at 20% 20%, rgba(250, 101, 51, 0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 80%, rgba(100, 201, 201, 0.1) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, rgba(0, 61, 92, 0.2) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: -1;
+  animation: gradientShift 15s ease-in-out infinite alternate;
+}
+
+@keyframes gradientShift {
+  0% {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+/* Ensure smooth animations throughout */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* ===== 3D Card Styles ===== */
+
+/* Perspective container */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+/* Card container sizing - 4:3 aspect ratio */
+.card-container {
+  width: 320px;
+  height: 240px;
+}
+
+@media (min-width: 768px) {
+  .card-container {
+    width: 520px;
+    height: 390px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .card-container {
+    width: 780px;
+    height: 582px;
+  }
+}
+
+/* The card inner element that flips */
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  cursor: pointer;
+}
+
+/* Flip on hover - applied to parent container to prevent flickering */
+.card-container:hover .card-inner,
+.card-inner.flipped {
+  transform: rotateY(180deg);
+}
+
+/* Both card faces */
+.card-face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+.card-face:hover {
+  box-shadow: var(--shadow-card-hover);
+}
+
+/* Front face */
+.card-front {
+  background: linear-gradient(135deg, var(--color-cream), var(--color-snow-white));
+}
+
+/* Back face - rotated and styled like a postcard */
+.card-back {
+  transform: rotateY(180deg);
+  /* Subtle paper texture */
+  background-image:
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E"),
+    linear-gradient(to bottom, rgba(200, 215, 235, 0.85) 0%, rgba(230, 240, 250, 0.88) 50%, rgba(255, 255, 255, 0.9) 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Snowy landscape overlay at bottom */
+.card-back::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 40%;
+  background: linear-gradient(
+    to top,
+    rgba(255, 255, 255, 0.8) 0%,
+    rgba(230, 240, 250, 0.4) 40%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+/* Trees silhouette effect */
+.card-back::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 35%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 200'%3E%3Cdefs%3E%3ClinearGradient id='treeGrad' x1='0%25' y1='0%25' x2='0%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%234a6741;stop-opacity:0.3'/%3E%3Cstop offset='100%25' style='stop-color:%232d4a27;stop-opacity:0.15'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0,200 L0,150 L30,150 L15,120 L35,120 L20,90 L40,90 L25,60 L32,60 L20,30 L40,70 L47,70 L35,100 L55,100 L40,130 L60,130 L45,160 L60,160 L60,200 Z' fill='url(%23treeGrad)'/%3E%3Cpath d='M80,200 L80,170 L95,170 L85,145 L100,145 L88,120 L105,120 L90,90 L97,90 L88,65 L103,100 L110,100 L98,130 L115,130 L100,160 L120,160 L120,200 Z' fill='url(%23treeGrad)' opacity='0.7'/%3E%3Cpath d='M700,200 L700,160 L715,160 L705,135 L720,135 L708,110 L725,110 L710,80 L717,80 L708,55 L723,90 L730,90 L718,120 L735,120 L720,150 L740,150 L740,200 Z' fill='url(%23treeGrad)'/%3E%3Cpath d='M760,200 L760,175 L772,175 L765,155 L778,155 L768,130 L782,130 L770,105 L777,105 L770,85 L782,115 L788,115 L778,140 L792,140 L780,165 L800,165 L800,200 Z' fill='url(%23treeGrad)' opacity='0.6'/%3E%3C/svg%3E");
+  background-size: cover;
+  background-position: bottom;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.postcard-content {
+  position: relative;
+  z-index: 1;
+}
+
+.postcard-left {
+  border-color: rgba(150, 160, 170, 0.4);
+}
+
+/* Address lines with underline */
+.address-line {
+  border-bottom: 1px dotted rgba(100, 110, 120, 0.3);
+  padding-top: 1rem;
+  line-height: .6 !important;
+  @apply text-[10px] md:text-lg lg:text-xl text-gray-700
+}
+
+/* ===== Animation utilities ===== */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Stamp decoration */
+.stamp {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 60px;
+  height: 72px;
+  border: 3px dashed var(--color-warm-brown);
+  padding: 4px;
+  transform: rotate(5deg);
+  background: var(--color-cream);
+}
+
+/* ===== Typography ===== */
+/* Font family applied directly in body and via inline styles */
+
+/* Postcard title styling */
+.postcard-title {
+  text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.8);
+  font-family: 'Great Vibes', cursive;
+  color: var(--color-tm-primary);
+}
+
+/* Header title */
+.header-title {
+  font-family: 'Great Vibes', cursive;
+  color: var(--color-tm-secondary);
+}
+
+/* Card message text */
+#cardMessage {
+  font-family: 'Caveat', cursive;
+}
+
+/* Signature */
+.signature {
+  font-family: 'Caveat', cursive;
+  color: var(--color-tm-secondary);
+}
+
+/* Stamp container image */
+.stamp-container img {
+  transform: rotate(2deg);
+}
+
+/* Address text */
+.address-text {
+  font-family: 'Special Elite', cursive;
+}
+
+/* ===== Audio Controls ===== */
+.audio-btn {
+  @apply p-2 rounded-full transition-all duration-200;
+  background: transparent;
+}
+
+.audio-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: scale(1.1);
+}
+
+.audio-btn:active {
+  transform: scale(0.95);
+}
+
+/* Volume Slider Styling */
+.volume-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 2px;
+  outline: none;
+  cursor: pointer;
+}
+
+.volume-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  background: var(--color-tm-secondary);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.volume-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+.volume-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  background: var(--color-tm-secondary);
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+}
+
+/* ===== Footer ===== */
+.footer {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  color: rgba(254, 249, 243, 0.6);
+  font-size: 0.875rem;
+}
+
+.footer a {
+  color: var(--color-tm-secondary);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer a:hover {
+  color: var(--color-cream);
+}
+
+/* ===== Mobile Optimizations ===== */
+@media (max-width: 479px) {
+  .header-title {
+    font-size: 2rem;
+  }
+
+  .postcard-title {
+    font-size: 0.875rem;
+  }
+
+  #cardMessage {
+    font-size: 0.7rem;
+    line-height: 1.4;
+  }
+
+  .signature {
+    font-size: 0.7rem;
+  }
+
+  .address-line {
+    padding-top: 0.5rem;
+  }
+
+  .audio-btn svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+/* Touch device optimizations */
+@media (hover: none) {
+  .card-container:hover .card-inner {
+    transform: none;
+  }
+
+  .card-inner.flipped {
+    transform: rotateY(180deg);
+  }
+}
+
+/* Screen reader only - accessibility */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
